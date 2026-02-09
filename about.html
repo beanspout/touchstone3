@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Learn about ABC Fitness Studio and send us feedback or questions." />
+  <title>ABC Fitness Studio | About Us</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="brand">
+      <span class="logo-text" aria-label="ABC Fitness Studio">ABC Fitness Studio</span>
+    </div>
+
+    <nav class="navbar" aria-label="Primary navigation">
+      <ul class="nav-list">
+        <li><a class="nav-link" href="index.html">Home</a></li>
+        <li><a class="nav-link" href="gallery.html">Gallery</a></li>
+        <li><a class="nav-link" href="about.html" aria-current="page">About Us</a></li>
+        <li><a class="nav-link" href="programs.html">Programs</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- About -->
+    <section class="section" aria-labelledby="about-title">
+      <h1 id="about-title">About Us</h1>
+      <p>
+        ABC Fitness Studio is a community-focused studio offering personal training, group classes, and strength programs.
+        Our mission is to make fitness approachable, consistent, and supportive for all experience levels.
+      </p>
+
+      <!-- Table -->
+      <h2 id="hours-title">Hours</h2>
+      <table class="table" aria-describedby="hours-note">
+        <!-- Make caption visible or keep sr-only; either is fine -->
+        <caption class="sr-only">Studio hours</caption>
+
+        <thead>
+          <tr>
+            <th scope="col">Day</th>
+            <th scope="col">Hours</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr><th scope="row">Mon–Fri</th><td>6:00 AM – 9:00 PM</td></tr>
+          <tr><th scope="row">Saturday</th><td>8:00 AM – 2:00 PM</td></tr>
+          <tr><th scope="row">Sunday</th><td>Closed</td></tr>
+        </tbody>
+      </table>
+
+      <p id="hours-note" class="small">
+        Holiday hours may vary. Please call ahead for schedule updates.
+      </p>
+    </section>
+
+    <!-- Contact / Feedback -->
+    <section class="section" aria-labelledby="contact-title">
+      <h2 id="contact-title">Customer Feedback</h2>
+      <p>Have a question or want a custom training recommendation? Send us a message.</p>
+
+      <form id="contactForm" class="form" novalidate>
+        <!-- A small helper line improves accessibility + sets expectations -->
+        <p id="contactHelp" class="help-text">
+          Required fields are marked by validation. We typically reply within 1–2 business days.
+        </p>
+
+        <label for="fullName">Full Name</label>
+        <input
+          id="fullName"
+          name="fullName"
+          type="text"
+          autocomplete="name"
+          required
+          aria-describedby="contactHelp contactMsg"
+          placeholder="First and last name"
+        />
+
+        <label for="email">Email</label>
+        <input
+          id="email"
+          name="email"
+          type="email"
+          autocomplete="email"
+          required
+          aria-describedby="contactHelp contactMsg"
+          placeholder="name@example.com"
+        />
+
+        <label for="message">Message</label>
+        <textarea
+          id="message"
+          name="message"
+          rows="5"
+          required
+          aria-describedby="contactHelp contactMsg"
+          placeholder="Tell us what you’re looking for (goals, schedule, questions)…"
+        ></textarea>
+
+        <button class="btn" type="submit">Send Message</button>
+
+        <!-- This is what your JS will update (and what you screenshot) -->
+        <p class="form-msg" id="contactMsg" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>ABC Fitness Studio</strong> • Sterling Heights, MI</p>
+    <p>
+      Call: <a href="tel:15555555555">(555) 555-5555</a> •
+      Email: <a href="mailto:info@abcfitness.example">info@abcfitness.example</a>
+    </p>
+    <p class="small">© <span id="year"></span> ABC Fitness Studio</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

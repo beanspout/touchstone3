@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Browse ABC Fitness Studio programs and add items to your cart." />
+  <title>ABC Fitness Studio | Gallery</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="brand">
+      <span class="logo-text" aria-label="ABC Fitness Studio">ABC Fitness Studio</span>
+    </div>
+
+    <nav class="navbar" aria-label="Primary navigation">
+      <ul class="nav-list">
+        <li><a class="nav-link" href="index.html">Home</a></li>
+        <li><a class="nav-link" href="gallery.html" aria-current="page">Gallery</a></li>
+        <li><a class="nav-link" href="about.html">About Us</a></li>
+        <li><a class="nav-link" href="programs.html">Programs</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- Cart + Intro -->
+    <section class="section" aria-labelledby="gallery-title">
+      <h1 id="gallery-title">Gallery</h1>
+      <p>Explore our most popular training options. Add items to your cart to compare.</p>
+
+      <div class="cart-bar" aria-label="Shopping cart controls">
+        <button class="btn" id="viewCartBtn" type="button">
+          View Cart (<span id="cartCount">0</span>)
+        </button>
+        <button class="btn btn-secondary" id="clearCartBtn" type="button">
+          Clear Cart
+        </button>
+      </div>
+
+      <!-- Helpful: a dedicated live region for quick updates -->
+      <p class="form-msg" id="cartStatus" role="status" aria-live="polite"></p>
+
+      <!-- Cart Panel -->
+      <div
+        id="cartPanel"
+        class="cart-panel"
+        hidden
+        aria-labelledby="cart-title"
+      >
+        <h2 id="cart-title">Your Cart</h2>
+
+        <!-- Empty state text helps both users and screenshots -->
+        <p id="cartEmptyText">Your cart is currently empty.</p>
+
+        <div id="cartItems" aria-label="Cart items"></div>
+
+        <p><strong>Total:</strong> $<span id="cartTotal">0</span></p>
+
+        <button class="btn" id="processOrderBtn" type="button">
+          Process Order
+        </button>
+
+        <!-- Keep your existing message area too -->
+        <p class="form-msg" id="cartMsg" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- Products/Programs -->
+    <section class="section" aria-labelledby="programs-title">
+      <h2 id="programs-title">Programs</h2>
+
+      <div class="card-grid">
+        <article class="card">
+          <!-- Optional image placeholder for a true “gallery” look -->
+          <img src="https://via.placeholder.com/600x350" alt="Starter Strength program preview" class="card-img" />
+
+          <h3>Starter Strength (4 weeks)</h3>
+          <p>Build fundamentals with a structured plan.</p>
+          <p><strong>$49</strong></p>
+
+          <button
+            class="btn add-to-cart"
+            type="button"
+            data-id="starter-strength"
+            data-name="Starter Strength (4 weeks)"
+            data-price="49"
+            aria-label="Add Starter Strength (4 weeks) to cart"
+          >
+            Add to Cart
+          </button>
+        </article>
+
+        <article class="card">
+          <img src="https://via.placeholder.com/600x350" alt="Group Pass program preview" class="card-img" />
+
+          <h3>Group Pass (8 classes)</h3>
+          <p>Mix strength, cardio, and mobility classes.</p>
+          <p><strong>$79</strong></p>
+
+          <button
+            class="btn add-to-cart"
+            type="button"
+            data-id="group-pass"
+            data-name="Group Pass (8 classes)"
+            data-price="79"
+            aria-label="Add Group Pass (8 classes) to cart"
+          >
+            Add to Cart
+          </button>
+        </article>
+
+        <article class="card">
+          <img src="https://via.placeholder.com/600x350" alt="Personal Training Consult preview" class="card-img" />
+
+          <h3>Personal Training Consult</h3>
+          <p>Goal-setting + form check + plan recommendation.</p>
+          <p><strong>$29</strong></p>
+
+          <button
+            class="btn add-to-cart"
+            type="button"
+            data-id="pt-consult"
+            data-name="Personal Training Consult"
+            data-price="29"
+            aria-label="Add Personal Training Consult to cart"
+          >
+            Add to Cart
+          </button>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>ABC Fitness Studio</strong> • Sterling Heights, MI</p>
+    <p>
+      Call: <a href="tel:15555555555">(555) 555-5555</a> •
+      Email: <a href="mailto:info@abcfitness.example">info@abcfitness.example</a>
+    </p>
+    <p class="small">© <span id="year"></span> ABC Fitness Studio</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
+

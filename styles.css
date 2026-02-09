@@ -1,0 +1,354 @@
+/* =========================
+   ABC Fitness Studio Theme
+   Dark Blue + Bright Green + White
+   ========================= */
+
+/* ---- Theme tokens (easy to tweak) ---- */
+:root {
+  --blue-900: #0b1f3a;   /* dark blue (trust/pro) */
+  --blue-800: #102a4d;
+  --green-500: #21c55d;  /* bright green (health/growth) */
+  --green-600: #16a34a;
+  --white: #ffffff;
+  --gray-50: #f7f9fc;
+  --gray-100: #eef2f7;
+  --gray-300: #c9d2e3;
+  --text-900: #0f172a;   /* dark text */
+  --text-700: #334155;
+  --shadow: 0 8px 20px rgba(15, 23, 42, 0.10);
+  --radius: 14px;
+}
+
+/* ---- Base ---- */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  line-height: 1.6;
+  color: var(--text-900);
+  background: var(--gray-50);
+}
+
+/* Links */
+a { color: var(--green-600); }
+a:hover { text-decoration: underline; }
+
+/* ---- Skip link (accessibility) ---- */
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: auto;
+}
+.skip-link:focus {
+  left: 16px;
+  top: 16px;
+  z-index: 999;
+  background: var(--white);
+  border: 2px solid var(--green-500);
+  padding: 10px 12px;
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+}
+
+/* ---- Header / Nav ---- */
+.site-header {
+  background: linear-gradient(180deg, var(--blue-900), var(--blue-800));
+  color: var(--white);
+  padding: 16px 18px;
+  box-shadow: var(--shadow);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.logo-text {
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  line-height: 1.1;
+  color: var(--white);
+  position: relative;
+  padding-left: 10px;
+}
+
+/* Green “motion accent” bar next to the logo text */
+.logo-text::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.15em;
+  width: 6px;
+  height: 1.1em;
+  background: var(--green-500);
+  border-radius: 4px;
+}
+
+/* Nav list */
+.navbar .nav-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 0;
+  margin: 0;
+}
+
+.nav-link {
+  display: inline-block;
+  text-decoration: none;
+  color: var(--white);
+  padding: 10px 12px;
+  border-radius: 999px;
+  transition: background 0.15s ease, transform 0.05s ease;
+}
+
+.nav-link:hover {
+  background: rgba(255,255,255,0.10);
+  text-decoration: none;
+}
+
+.nav-link[aria-current="page"] {
+  background: rgba(33, 197, 93, 0.18);
+  border: 1px solid rgba(33, 197, 93, 0.55);
+}
+
+/* ---- Main layout ---- */
+main { padding: 22px 0 40px; }
+
+/* Section container */
+.section {
+  max-width: 1050px;
+  margin: 0 auto;
+  padding: 18px 16px;
+}
+
+/* Headings typography */
+h1, h2, h3 {
+  margin: 0 0 10px;
+  line-height: 1.2;
+  letter-spacing: 0.2px;
+}
+
+h1 { font-size: 2rem; font-weight: 900; }
+h2 { font-size: 1.4rem; font-weight: 800; margin-top: 10px; }
+h3 { font-size: 1.1rem; font-weight: 750; color: var(--text-900); }
+
+p { margin: 0 0 12px; color: var(--text-700); }
+
+/* ---- Hero ---- */
+.hero {
+  max-width: 1050px;
+  margin: 0 auto;
+  padding: 26px 16px 10px;
+}
+
+.hero h1 { color: var(--text-900); }
+.hero p { max-width: 60ch; }
+
+.hero .btn { margin-top: 6px; }
+
+/* ---- Cards / Gallery ---- */
+.card-grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 10px;
+}
+
+.card {
+  background: var(--white);
+  border: 1px solid var(--gray-100);
+  border-radius: var(--radius);
+  padding: 14px;
+  box-shadow: var(--shadow);
+}
+
+.card p strong { color: var(--text-900); }
+
+/* Optional class used if you kept images in Gallery */
+.card-img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  margin-bottom: 10px;
+  border: 1px solid var(--gray-100);
+}
+
+/* ---- Buttons (green accents) ---- */
+.btn {
+  display: inline-block;
+  border: none;
+  background: var(--green-500);
+  color: var(--white);
+  font-weight: 800;
+  padding: 10px 14px;
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(33, 197, 93, 0.20);
+  transition: transform 0.05s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn:hover {
+  background: var(--green-600);
+  box-shadow: 0 10px 22px rgba(33, 197, 93, 0.26);
+}
+
+.btn:active { transform: translateY(1px); }
+
+.btn:focus {
+  outline: 3px solid rgba(33, 197, 93, 0.45);
+  outline-offset: 2px;
+}
+
+/* Secondary button = outlined */
+.btn-secondary {
+  background: transparent;
+  color: var(--green-600);
+  border: 2px solid var(--green-600);
+  box-shadow: none;
+}
+
+.btn-secondary:hover {
+  background: rgba(33, 197, 93, 0.10);
+}
+
+/* ---- Cart ---- */
+.cart-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 10px 0 6px;
+}
+
+.cart-panel {
+  background: var(--white);
+  border: 1px solid var(--gray-100);
+  border-radius: var(--radius);
+  padding: 14px;
+  box-shadow: var(--shadow);
+  margin-top: 10px;
+}
+
+.cart-list {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0;
+}
+
+.cart-item {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 10px;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--gray-100);
+}
+
+.cart-item:last-child { border-bottom: none; }
+.cart-item-name { font-weight: 700; color: var(--text-900); }
+.cart-item-price { font-weight: 800; color: var(--text-900); }
+
+/* ---- Forms ---- */
+.form {
+  display: grid;
+  gap: 8px;
+  max-width: 520px;
+  background: var(--white);
+  border: 1px solid var(--gray-100);
+  border-radius: var(--radius);
+  padding: 14px;
+  box-shadow: var(--shadow);
+}
+
+label { font-weight: 800; color: var(--text-900); }
+
+input, textarea, select {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--gray-300);
+  background: var(--white);
+  color: var(--text-900);
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: 3px solid rgba(33, 197, 93, 0.35);
+  outline-offset: 2px;
+  border-color: rgba(33, 197, 93, 0.65);
+}
+
+.help-text { font-size: 0.95rem; color: var(--text-700); }
+.small { font-size: 0.92rem; color: var(--text-700); }
+
+/* Status messages */
+.form-msg {
+  margin-top: 4px;
+  font-weight: 800;
+}
+.form-msg.success { color: var(--green-600); }
+.form-msg.error { color: #b91c1c; } /* readable red for errors */
+
+/* ---- Tables ---- */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+  background: var(--white);
+  border: 1px solid var(--gray-100);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.table th, .table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--gray-100);
+  text-align: left;
+}
+
+.table thead th {
+  background: rgba(11, 31, 58, 0.06);
+  color: var(--text-900);
+  font-weight: 900;
+}
+
+.table tbody tr:hover {
+  background: rgba(33, 197, 93, 0.06);
+}
+
+/* Screen-reader only helper */
+.sr-only {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* ---- Footer ---- */
+.site-footer {
+  background: linear-gradient(180deg, var(--blue-800), var(--blue-900));
+  color: var(--white);
+  padding: 18px 18px;
+  margin-top: 30px;
+}
+
+.site-footer p { color: rgba(255,255,255,0.90); margin: 6px 0; }
+.site-footer a { color: var(--green-500); text-decoration: none; font-weight: 800; }
+.site-footer a:hover { text-decoration: underline; }
+
+/* ---- Responsive ---- */
+@media (max-width: 900px) {
+  .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 768px) {
+  .navbar .nav-list { flex-direction: column; align-items: flex-start; }
+  .nav-link { width: 100%; }
+  .card-grid { grid-template-columns: 1fr; }
+  h1 { font-size: 1.75rem; }
+}

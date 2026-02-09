@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ABC Fitness Studio in Sterling Heights, MI. Personal training, group classes, and strength programs." />
+  <title>ABC Fitness Studio | Home</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <!-- Accessibility: Skip link -->
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="brand">
+      <!-- If you later add a logo image, keep text for accessibility or use alt text -->
+      <span class="logo-text" aria-label="ABC Fitness Studio home">ABC Fitness Studio</span>
+    </div>
+
+    <nav class="navbar" aria-label="Primary navigation">
+      <ul class="nav-list">
+        <!-- Accessibility: aria-current on active page -->
+        <li><a class="nav-link" href="index.html" aria-current="page">Home</a></li>
+        <li><a class="nav-link" href="gallery.html">Gallery</a></li>
+        <li><a class="nav-link" href="about.html">About Us</a></li>
+        <li><a class="nav-link" href="programs.html">Programs</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <h1 id="hero-title">Train Strong. Feel Confident.</h1>
+      <p>Personal training, group classes, and strength programs built for real life schedules.</p>
+      <a class="btn" href="programs.html">View Programs</a>
+    </section>
+
+    <!-- Services -->
+    <section class="section" aria-labelledby="services-title">
+      <h2 id="services-title">What We Offer</h2>
+
+      <div class="card-grid">
+        <article class="card">
+          <h3>Personal Training</h3>
+          <p>One-on-one coaching tailored to your goals.</p>
+        </article>
+
+        <article class="card">
+          <h3>Group Classes</h3>
+          <p>High-energy sessions that keep you consistent.</p>
+        </article>
+
+        <article class="card">
+          <h3>Strength and Conditioning</h3>
+          <p>Programs designed to build strength safely.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Subscribe -->
+    <section class="section" aria-labelledby="subscribe-title">
+      <h2 id="subscribe-title">Subscribe for Updates</h2>
+      <p>Get class announcements and new program drops.</p>
+
+      <!-- Accessibility/validation: keep novalidate (you'll validate via JS) -->
+      <form id="subscribeForm" class="form" novalidate>
+        <label for="subscribeEmail">Email</label>
+
+        <!-- Accessibility: add placeholder, and aria-describedby ties input to helper/error text -->
+        <input
+          id="subscribeEmail"
+          name="email"
+          type="email"
+          autocomplete="email"
+          placeholder="name@example.com"
+          required
+          aria-describedby="subscribeHelp subscribeMsg"
+        />
+
+        <p id="subscribeHelp" class="help-text">We’ll only use your email for updates. You can unsubscribe anytime.</p>
+
+        <button class="btn" type="submit">Subscribe</button>
+
+        <!-- role=status + aria-live already great -->
+        <p class="form-msg" id="subscribeMsg" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>ABC Fitness Studio</strong> • Sterling Heights, MI</p>
+
+    <!-- Small usability win: clickable phone/email -->
+    <p>
+      Call: <a href="tel:15555555555">(555) 555-5555</a> •
+      Email: <a href="mailto:info@abcfitness.example">info@abcfitness.example</a>
+    </p>
+
+    <p class="small">© <span id="year"></span> ABC Fitness Studio</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

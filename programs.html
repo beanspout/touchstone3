@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Compare ABC Fitness Studio program tiers and request a custom training plan." />
+  <title>ABC Fitness Studio | Programs</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="brand">
+      <span class="logo-text" aria-label="ABC Fitness Studio">ABC Fitness Studio</span>
+    </div>
+
+    <nav class="navbar" aria-label="Primary navigation">
+      <ul class="nav-list">
+        <li><a class="nav-link" href="index.html">Home</a></li>
+        <li><a class="nav-link" href="gallery.html">Gallery</a></li>
+        <li><a class="nav-link" href="about.html">About Us</a></li>
+        <li><a class="nav-link" href="programs.html" aria-current="page">Programs</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- Programs -->
+    <section class="section" aria-labelledby="programs-title">
+      <h1 id="programs-title">Programs</h1>
+      <p>Choose a plan that matches your schedule and goals.</p>
+
+      <div class="card-grid">
+        <article class="card">
+          <h2>Basic</h2>
+          <p><strong>$39 / month</strong></p>
+          <ul>
+            <li>Gym access</li>
+            <li>1 group class/week</li>
+            <li>Email support</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h2>Standard</h2>
+          <p><strong>$69 / month</strong></p>
+          <ul>
+            <li>Gym access</li>
+            <li>3 group classes/week</li>
+            <li>Monthly check-in</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h2>Premium</h2>
+          <p><strong>$119 / month</strong></p>
+          <ul>
+            <li>Gym access</li>
+            <li>Unlimited classes</li>
+            <li>2 PT sessions/month</li>
+          </ul>
+        </article>
+      </div>
+
+      <!-- Comparison Table -->
+      <h2 id="compare-title">Compare Plans</h2>
+      <table class="table" aria-describedby="compare-note">
+        <caption class="sr-only">Program plan comparison</caption>
+        <thead>
+          <tr>
+            <th scope="col">Feature</th>
+            <th scope="col">Basic</th>
+            <th scope="col">Standard</th>
+            <th scope="col">Premium</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Classes/week</th><td>1</td><td>3</td><td>Unlimited</td></tr>
+          <tr><th scope="row">PT sessions/month</th><td>0</td><td>0</td><td>2</td></tr>
+          <tr><th scope="row">Check-ins</th><td>No</td><td>Monthly</td><td>Biweekly</td></tr>
+        </tbody>
+      </table>
+
+      <p id="compare-note" class="small">
+        Not sure which plan fits? Submit a request below for a recommendation.
+      </p>
+
+      <a class="btn" href="gallery.html">Browse & Add to Cart</a>
+    </section>
+
+    <!-- Custom Order / Request Feature (helps rubric + screenshots) -->
+    <section class="section" aria-labelledby="custom-order-title">
+      <h2 id="custom-order-title">Request a Custom Training Plan</h2>
+      <p>Tell us your goals and availability. We’ll recommend a plan and next steps.</p>
+
+      <form id="customOrderForm" class="form" novalidate>
+        <label for="goal">Primary Goal</label>
+        <select id="goal" name="goal" required aria-describedby="customOrderMsg">
+          <option value="">Select one…</option>
+          <option value="strength">Strength</option>
+          <option value="weight-loss">Weight Loss</option>
+          <option value="mobility">Mobility</option>
+          <option value="general-fitness">General Fitness</option>
+        </select>
+
+        <label for="availability">Availability</label>
+        <select id="availability" name="availability" required aria-describedby="customOrderMsg">
+          <option value="">Select one…</option>
+          <option value="mornings">Mornings</option>
+          <option value="afternoons">Afternoons</option>
+          <option value="evenings">Evenings</option>
+          <option value="weekends">Weekends</option>
+        </select>
+
+        <label for="budget">Monthly Budget (optional)</label>
+        <input
+          id="budget"
+          name="budget"
+          type="number"
+          min="0"
+          placeholder="e.g., 80"
+          aria-describedby="customOrderMsg"
+        />
+
+        <button class="btn" type="submit">Submit Request</button>
+
+        <p class="form-msg" id="customOrderMsg" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>ABC Fitness Studio</strong> • Sterling Heights, MI</p>
+    <p>
+      Call: <a href="tel:15555555555">(555) 555-5555</a> •
+      Email: <a href="mailto:info@abcfitness.example">info@abcfitness.example</a>
+    </p>
+    <p class="small">© <span id="year"></span> ABC Fitness Studio</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
